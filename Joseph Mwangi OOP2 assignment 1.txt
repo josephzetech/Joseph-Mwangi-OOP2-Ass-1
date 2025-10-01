@@ -1,0 +1,37 @@
+import java.util.Scanner;
+
+public class LoginSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        String correctUsername = "admin";
+        String correctPassword = "password123";
+        
+        int attempts = 0;
+        boolean loggedIn = false;
+        
+        System.out.println("=== Car Rental System Login ===");
+        
+        while (attempts < 3 && !loggedIn) {
+            System.out.print("Enter username: ");
+            String username = scanner.nextLine();
+            
+            System.out.print("Enter password: ");
+            String password = scanner.nextLine();
+            
+            if (username.equals(correctUsername) && password.equals(correctPassword)) {
+                System.out.println(" Login successful!");
+                loggedIn = true;
+            } else {
+                attempts++;
+                System.out.println(" Invalid credentials. Attempts left: " + (3 - attempts));
+            }
+        }
+        
+        if (!loggedIn) {
+            System.out.println(" Too many failed attempts. Access denied.");
+        }
+        
+        scanner.close();
+    }
+}
